@@ -1248,7 +1248,7 @@ button, input, select {
     align-items: stretch;
     gap: 0;
     padding: 8px 24px 16px;
-    background: rgba(250, 250, 248, 0.98);
+    background: #FAFAF8;
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow);
   }
