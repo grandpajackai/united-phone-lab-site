@@ -202,6 +202,18 @@
     );
   }
 
+  function spanishDeviceName(device) {
+    var value = String(device || "");
+    var names = {
+      Phone: "Teléfono",
+      Tablet: "Tableta",
+      "Gaming console": "Consola",
+      Laptop: "Laptop",
+      Other: "Otro"
+    };
+    return names[value] || value;
+  }
+
   function buildSmsBody(isEs, data) {
     data = data || {};
     if (isEs) {
@@ -209,7 +221,7 @@
         "Hola United Phone Lab, soy " +
         (data.name || "") +
         ". Necesito cotización: " +
-        (data.device || "") +
+        spanishDeviceName(data.device) +
         " " +
         (data.model || "") +
         " — " +
