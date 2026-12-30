@@ -1,0 +1,69 @@
+/* Real photographs from the United Phone Lab workbench */
+.bench-picture { display: block; width: 100%; height: 100%; }
+.bench-picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bench-frame { width: 100%; }
+.bench-grid { display: grid; gap: 20px; align-items: start; }
+.bench-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.bench-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bench-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bench-item { margin: 0; min-width: 0; }
+.bench-shot {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--stone-2);
+  box-shadow: var(--shadow-sm);
+}
+.bench-item figcaption {
+  padding-top: 11px;
+  font-family: var(--font-display);
+  font-size: .94rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--ink);
+}
+.bench-item figcaption::before {
+  content: "";
+  display: inline-block;
+  width: 6px; height: 6px;
+  margin: 0 8px 2px 0;
+  border-radius: 50%;
+  background: var(--orange);
+  vertical-align: middle;
+}
+.bench-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin-top: 36px; }
+#tablet-bench .bench-item { width: 100%; }
+@media (min-width: 981px) {
+  .container.bench-ads-location {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 40px;
+  }
+  .container.bench-ads-location > h2,
+  .container.bench-ads-location > p,
+  .container.bench-ads-location > .hero-ctas,
+  .container.bench-ads-location > .bench-pair { grid-column: 1; }
+  .container.bench-ads-location > h2 { grid-row: 1; align-self: end; margin-top: 0; }
+  .container.bench-ads-location > p { grid-row: 2; }
+  .container.bench-ads-location > .hero-ctas { grid-row: 3; align-self: start; }
+  .container.bench-ads-location > .bench-pair {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    margin: 0;
+    align-self: center;
+  }
+}
+.bench-ads-section { padding: 32px 0; background: var(--bg); }
+@media (max-width: 980px) {
+  .bench-cols-4, .bench-cols-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .bench-cols-4 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 680px) {
+  .bench-grid, .bench-pair,
+  .bench-cols-4, .bench-cols-3, .bench-cols-2 {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px 12px;
+  }
+  .bench-item figcaption { font-size: .82rem; padding-top: 8px; }
+  .bench-ads-section { padding: 24px 0; }
+}
